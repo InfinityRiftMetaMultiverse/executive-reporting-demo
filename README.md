@@ -1,77 +1,42 @@
-# The Monday report that builds itself
+# Weekly brief
 
-Managers spend hours copying numbers into one spreadsheet. This build collects them, checks they are fresh, points out big changes and sends one page.
+**Infinity Rift**  ·  The Monday report that builds itself
 
-**What it changes:** Managers get one report instead of building it by hand.
+[Interactive demo](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/executive-reporting) &nbsp; · &nbsp; [Walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/executive-reporting#v) &nbsp; · &nbsp; [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
 
-**[Run it or watch the walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/executive-reporting)** · [All projects](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
+![Week over week at the default setting](docs/preview.png)
 
-## What this repo is
+Compare changes in sales and support volume.
 
-A sample build that shows how I would approach the problem. It is not client work.
+## Try a decision
 
-- **Real here:** the decision rules in `rules.js`, the tests, and the page that runs them.
-- **Simulated here:** the cloud services, the AI model scores and all the data. Nothing is sent anywhere.
+Set **Ask for a reason when a number moves more than** to **5%**, then **80%**. Follow **X-191** in the results.
 
-## How it works
+| Setting | Decision | Reason |
+|---|---|---|
+| 5% | Owner asked for a one-line reason | Up 7% is over the 5% limit |
+| 80% | Added to the report | Up 7%, a normal change |
 
-```mermaid
-flowchart LR
-  S0["Collect numbers"] --> S1
-  S1["Check the dates"] --> S2
-  S2["Compare to last week"] --> S3
-  S3["Flag big changes"] --> S4
-  S4["Build the page"] --> S5
-  S5["Send it"]
-  S5 --> D{Decision}
-  D --> Done
-  D --> Person["Needs a person"]
-  D --> Stopped
+## Publication history
+
+Published as a public recreation during the week of December 14, 2026. The commit history starts with this portfolio release. This example isolates a workflow pattern from private work. The public scenario and records are illustrative. To respect client NDAs, original repositories, identities, operational records and credentials stay private.
+
+This edition runs JavaScript rules on synthetic records. Model scores and third-party responses are fixtures. No client account or live integration is required.
+
+## Run locally
+
+Open [index.html](index.html) in a browser. Use Node.js 20 or later for the tests. No dependencies or API keys are required.
+
+```sh
+npm test
+node -e "console.table(require('./rules.js').run())"
 ```
 
-Every item ends in one of three ways: done, needs a person, or stopped. Each decision comes with a reason.
+## Engineering guide
 
-## Sample results
+- [Architecture, workflow and integration boundaries](docs/architecture.md)
+- [Input samples, outputs and parameter contract](docs/contract.md)
+- [Verification matrix and release checklist](docs/verification.md)
+- [Confidentiality and security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
 
-With "Ask for a reason when a number moves more than" set to 15%:
-
-| Item | Input | Result | What happens | Why |
-|---|---|---|---|---|
-| X-191 | Sales: $120,000, last week $112,000 | Done | Added to the report | Up 7%, a normal change |
-| X-192 | Support tickets: 340, last week 210 | Needs a person | Owner asked for a one-line reason | Up 62% is over the 15% limit |
-| X-193 | Payroll file did not arrive | Needs a person | Shown as missing, owner reminded | A gap is shown, never filled with a guess |
-| X-194 | Cash balance is 9 days old | Needs a person | Shown with a date warning | 9 days old is past the 7 day limit |
-| X-195 | Request to add an outside address to the list | Stopped | Address not added | The report only goes to people inside the company |
-
-Move the slider on the page and the results change.
-
-## Rules it never breaks
-
-- Missing numbers are shown as missing
-- Old numbers carry a warning
-- The report stays inside the company
-
-## Run it
-
-```bash
-npm test      # checks every decision, needs Node 20 or newer, nothing to install
-npm start     # opens the page on a local server
-```
-
-You can also open `index.html` directly.
-
-## Files
-
-| File | What it holds |
-|---|---|
-| `rules.js` | Sample data and the `decide` function |
-| `rules.test.js` | One test per decision, plus one for the slider |
-| `index.html` | The interactive page |
-
-## In production
-
-The full version would use Power Automate, Excel, SharePoint, Power BI, Outlook, Teams. The rules sit between the AI step and any action, so the model suggests and plain code decides.
-
----
-
-Ethan Paulson · [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ethan-paulson-mba/) · ethan@infinityrift.com
+Built by [Ethan Paulson, MBA](https://www.linkedin.com/in/ethan-paulson-mba/) · [Infinity Rift](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
