@@ -1,0 +1,13 @@
+{
+  "name": "executive-reporting-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Monday report that builds itself",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
